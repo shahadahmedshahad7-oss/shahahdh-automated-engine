@@ -42,7 +42,7 @@ Account and notebook data are stored in SQLite. By default the database is `data
 python -m pip install -r requirements.txt
 $env:OPENAI_API_KEY = "your-key"
 $env:SAGE_DATA_DIR = ".\data"
-python app.py
+python sage.py
 ```
 
 Open `http://127.0.0.1:8765/`. Keys are read from the process environment and are never returned by S.A.G.E.'s API.
@@ -50,5 +50,5 @@ Open `http://127.0.0.1:8765/`. Keys are read from the process environment and ar
 Run the API tests with:
 
 ```powershell
-python -m unittest -v test_app.py
+python -m unittest -v test_sage.py
 ```
