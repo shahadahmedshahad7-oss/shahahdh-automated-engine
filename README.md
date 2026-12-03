@@ -1,6 +1,6 @@
 # S.A.G.E. AI
 
-S.A.G.E. is Shahadh's search, AI chat, image, and research-notebook app.
+S.A.G.E. is a general-purpose web search, AI chat, image, and research-notebook assistant for anyone to use.
 
 ## Web search
 

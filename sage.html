@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="application-name" content="S.A.G.E. AI">
-  <meta name="description" content="Search the web, explore photos, and get source-backed research with S.A.G.E. AI, Shahadh's web search and research assistant.">
+  <meta name="description" content="Search the web, explore photos, and get source-backed research with S.A.G.E. AI, your search and research assistant.">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="USUJXfITVoZ5MYRX9yoflXqhPvG0S6VgJUT58_L-BD0">
   <meta property="og:type" content="website">
@@ -238,7 +238,7 @@
         <div class="panel-top"><span class="eyebrow">S.A.G.E. SEARCH</span><span class="clock" id="clock"></span></div>
         <section class="hero" id="search-home" aria-label="Search S.A.G.E.">
           <h1 class="home-title">S.A.G.E. AI</h1>
-          <p class="home-subtitle">Shahadh's Automated Guide &amp; Engine</p>
+          <p class="home-subtitle">Smart Assistant for Guidance &amp; Exploration</p>
           <form class="search-box" id="search-form" role="search">
             <span aria-hidden="true">⌕</span>
             <input id="search-query" type="search" aria-label="Search the web" placeholder="Search anything..." required>
@@ -248,7 +248,7 @@
             <button class="home-button" id="search-submit-button" type="button">S.A.G.E. Search</button>
             <button class="home-button" type="button" data-mode="images">Search photos</button>
           </div>
-          <div class="hero-caption">Your personal search and creative assistant</div>
+          <div class="hero-caption">Search, research, and create with your AI assistant</div>
         </section>
         <section id="image-workspace" hidden aria-labelledby="image-title">
           <h2 id="image-title">Search photos or create an image</h2>
@@ -361,7 +361,7 @@
         <p class="note" id="runtime-note">Search the web, explore photos, create images, and chat with S.A.G.E. AI. Voice uses your browser's built-in speech features.</p>
       </aside>
     </main>
-    <footer><span>S.A.G.E. · CREATED SOLELY BY SHAHADH</span><span>WEB SEARCH · PHOTO SEARCH · S.A.G.E. AI</span></footer>
+    <footer><span>S.A.G.E. · YOUR AI SEARCH &amp; RESEARCH ASSISTANT</span><span>WEB SEARCH · PHOTO SEARCH · S.A.G.E. AI</span></footer>
   </div>
   <script>
     (() => {
@@ -410,7 +410,7 @@
       let hostedMode = false;
       let desktopReady = false;
       let brainReady = false;
-      let userName = "Shahadh Boss";
+      let userName = "there";
       let installedApps = [];
       let activeSearches = 0;
       let currentMode = "search";
@@ -425,16 +425,17 @@
       try {
         const savedName = localStorage.getItem(nameStorageKey)
           || localStorage.getItem(legacyNameStorageKey);
-        userName = savedName && savedName.toLowerCase() !== "shahadh" ? savedName : "Shahadh Boss";
-        if (savedName && !localStorage.getItem(nameStorageKey)) {
-          localStorage.setItem(nameStorageKey, savedName);
+        const isOldDefaultName = ["shahadh", "shahadh boss"].includes((savedName || "").trim().toLowerCase());
+        userName = savedName && !isOldDefaultName ? savedName.trim() : "there";
+        if (savedName && localStorage.getItem(nameStorageKey) !== userName) {
+          localStorage.setItem(nameStorageKey, userName);
         }
       } catch {
-        userName = "Shahadh Boss";
+        userName = "there";
       }
       const welcomeMessage = conversation.querySelector(".message");
       if (welcomeMessage) {
-        welcomeMessage.textContent = "Welcome back, " + userName + ". I'm S.A.G.E. AI. Search the web, ask questions, request source-backed reports, find photos, or create images.";
+        welcomeMessage.textContent = "Welcome, " + userName + ". I'm S.A.G.E. AI. Search the web, ask questions, request source-backed reports, find photos, or create images.";
         const label = document.createElement("span");
         label.className = "message-label";
         label.textContent = "S.A.G.E.";
