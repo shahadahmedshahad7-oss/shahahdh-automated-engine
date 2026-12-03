@@ -4,10 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>S.A.G.E. - Shahadh's Automated Guide &amp; Engine</title>
+  <meta name="application-name" content="S.A.G.E. AI">
+  <meta name="description" content="Search the web, explore photos, and get source-backed research with S.A.G.E. AI, Shahadh's web search and research assistant.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="USUJXfITVoZ5MYRX9yoflXqhPvG0S6VgJUT58_L-BD0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="S.A.G.E. AI">
+  <meta property="og:title" content="S.A.G.E. AI | Web Search &amp; Research Assistant">
+  <meta property="og:description" content="Search the web, explore photos, and get source-backed research with S.A.G.E. AI.">
+  <link rel="canonical" href="__SAGE_SITE_URL__/">
+  <meta property="og:url" content="__SAGE_SITE_URL__/">
+  <script type="application/ld+json" id="site-schema">__SAGE_SITE_SCHEMA__</script>
+  <title>S.A.G.E. AI | Web Search &amp; Research Assistant</title>
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       --bg: #fff;
       --panel: #fff;
       --line: #dadce0;
@@ -32,6 +43,14 @@
     .brand { display: flex; align-items: center; gap: 10px; letter-spacing: .02em; font-size: 18px; font-weight: 600; }
     .brand-mark { width: 32px; height: 32px; border: 1px solid var(--cyan); color: var(--cyan); display: grid; place-items: center; border-radius: 50%; font-size: 14px; }
     .status { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 8px; }
+    .account-menu { position: relative; }
+    .account-menu summary { max-width: 190px; overflow: hidden; padding: 8px 12px; border: 1px solid #dadce0; border-radius: 20px; color: #3c4043; cursor: pointer; text-overflow: ellipsis; white-space: nowrap; }
+    .account-panel { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; width: min(320px, calc(100vw - 32px)); padding: 16px; border: 1px solid #dadce0; border-radius: 12px; background: #fff; box-shadow: var(--glow); }
+    .account-panel label { display: grid; gap: 5px; margin-bottom: 10px; color: #3c4043; font-size: 12px; }
+    .account-panel input { width: 100%; padding: 9px 10px; border: 1px solid #dadce0; border-radius: 6px; }
+    .account-actions { display: flex; gap: 8px; }
+    .account-actions button { min-height: 36px; padding: 0 12px; border: 1px solid #dadce0; border-radius: 18px; background: #f8f9fa; cursor: pointer; }
+    .account-message { min-height: 18px; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #34a853; }
     .top-nav { display: flex; align-items: center; gap: 8px; }
     .mode-button { border: 0; border-radius: 18px; padding: 9px 14px; background: transparent; color: #5f6368; cursor: pointer; }
@@ -105,16 +124,6 @@
     .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
     .quick-action { text-align: left; padding: 10px 12px; border: 1px solid #dadce0; color: #3c4043; background: #fff; border-radius: 8px; cursor: pointer; font-size: 12px; }
     .quick-action:hover { color: #174ea6; border-color: #a8c7fa; background: #f8faff; }
-    .google-panel { margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f3f4; }
-    .google-panel h2 { margin: 0 0 8px; color: #3c4043; font-size: 13px; font-weight: 600; }
-    .google-connect-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    #google-status, #google-results { color: #5f6368; font-size: 12px; }
-    #google-status { min-height: 20px; margin: 10px 0; }
-    #google-results { display: grid; gap: 8px; }
-    .google-result { padding: 9px 10px; border: 1px solid #dadce0; border-radius: 8px; overflow-wrap: anywhere; }
-    .google-result a { color: #1a73e8; text-decoration: none; }
-    .google-result a:hover { text-decoration: underline; }
-    #google-query { width: 100%; margin-top: 5px; padding: 9px 10px; border: 1px solid #dadce0; border-radius: 8px; background: #fff; color: #202124; font: inherit; }
     .voice-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #3c4043; font-size: 12px; }
     .voice-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
     .voice-toggle input { accent-color: var(--cyan); }
@@ -144,7 +153,19 @@
     .image-result { min-width: 0; color: #202124; text-decoration: none; }
     .image-result img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 8px; background: #f1f3f4; }
     .image-result span { display: block; margin-top: 5px; font-size: 11px; overflow-wrap: anywhere; }
-    .image-search-google { display: inline-block; margin: 8px 0 14px; color: #1a73e8; }
+    .image-search-more { display: inline-block; margin: 8px 0 14px; color: #1a73e8; }
+    .provider-select, .notebook-field { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
+    .provider-select select, .notebook-toolbar select, .notebook-field input, .notebook-field textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid #dadce0; border-radius: 8px; background: #fff; color: #202124; font: inherit;
+    }
+    .notebook-workspace { width: min(760px, 100%); margin: 18px auto; padding: 22px; border: 1px solid #dadce0; border-radius: 16px; background: #fff; }
+    .notebook-workspace h2 { margin: 0 0 6px; font-size: 20px; font-weight: 500; }
+    .notebook-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; margin: 16px 0; }
+    .notebook-field textarea { min-height: 120px; resize: vertical; }
+    .notebook-document-list { margin: 8px 0; padding-left: 18px; font-size: 12px; }
+    .notebook-question { margin-top: 16px; }
+    .notebook-ai-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; margin-top: 12px; }
+    #notebook-status { min-height: 20px; color: var(--muted); font-size: 12px; }
     .quick-action-link { display: block; text-decoration: none; }
     @media (max-width: 820px) {
       .main-panel { min-height: 500px; }
@@ -184,19 +205,39 @@
 <body>
   <div class="shell">
     <header>
-      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>S.A.G.E.</span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>S.A.G.E. AI</span></div>
       <nav class="top-nav" aria-label="S.A.G.E. modes">
         <button class="mode-button" type="button" data-mode="search" aria-pressed="true">Search</button>
         <button class="mode-button" type="button" data-mode="images" aria-pressed="false">Images</button>
-        <button class="mode-button" type="button" data-mode="chat" aria-pressed="false">AI chat</button>
+        <button class="mode-button" type="button" data-mode="chat" aria-pressed="false">S.A.G.E. AI</button>
+        <button class="mode-button" type="button" data-mode="notebook" aria-pressed="false">Notebook</button>
       </nav>
+      <details class="account-menu" id="account-menu">
+        <summary id="account-summary">Sign in</summary>
+        <div class="account-panel">
+          <form id="account-form">
+            <label for="account-email">Email
+              <input id="account-email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label for="account-password">Password
+              <input id="account-password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required>
+            </label>
+            <div class="account-actions">
+              <button type="submit" data-auth-action="login">Sign in</button>
+              <button type="button" id="register-account">Create account</button>
+            </div>
+          </form>
+          <button type="button" class="quick-action" id="sign-out" hidden>Sign out</button>
+          <p class="account-message" id="account-message" role="status" aria-live="polite">Create an account to save notebooks across devices. Signing in syncs this browser's notebooks if your account is new.</p>
+        </div>
+      </details>
       <div class="status"><span class="dot" aria-hidden="true"></span><span id="status">SYSTEM ONLINE</span></div>
     </header>
     <main>
       <section class="main-panel" aria-label="S.A.G.E. assistant">
         <div class="panel-top"><span class="eyebrow">S.A.G.E. SEARCH</span><span class="clock" id="clock"></span></div>
         <section class="hero" id="search-home" aria-label="Search S.A.G.E.">
-          <h1 class="home-title">S.A.G.E.</h1>
+          <h1 class="home-title">S.A.G.E. AI</h1>
           <p class="home-subtitle">Shahadh's Automated Guide &amp; Engine</p>
           <form class="search-box" id="search-form" role="search">
             <span aria-hidden="true">⌕</span>
@@ -211,7 +252,7 @@
         </section>
         <section id="image-workspace" hidden aria-labelledby="image-title">
           <h2 id="image-title">Search photos or create an image</h2>
-          <p>Find existing photos by keyword, or create a new image with Gemini.</p>
+          <p>Find photos or create an original image with S.A.G.E. AI.</p>
           <nav class="image-tools-nav" aria-label="Image tools">
             <button type="button" data-image-tool="search" aria-pressed="true">Search photos</button>
             <button type="button" data-image-tool="create" aria-pressed="false">Create with AI</button>
@@ -223,20 +264,17 @@
             </form>
             <p class="note">Photos are from Wikimedia Commons. Open a photo's source page to check its license and usage terms.</p>
             <p id="image-search-status" role="status" aria-live="polite"></p>
-            <a class="image-search-google" id="google-images-link" href="https://images.google.com/" target="_blank" rel="noopener noreferrer">Search Google Images</a>
+            <a class="image-search-more" id="more-image-results" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener noreferrer">More photo results</a>
             <div class="image-results-grid" id="image-search-results"></div>
           </section>
           <section id="image-create-tool" hidden aria-label="Create an image">
-            <p>Describe the image you want. Your Google AI Studio key is used for this request only and is not saved by S.A.G.E.</p>
+            <p>Describe the image you want. Image creation must be enabled by the site owner and may use service credits.</p>
             <form class="image-form" id="image-form">
-              <label for="gemini-key">Google Gemini API key
-                <input id="gemini-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" required>
-              </label>
               <label for="image-prompt">Describe your image
                 <textarea id="image-prompt" name="prompt" maxlength="1500" placeholder="A cozy treehouse library at sunrise, soft watercolor style..." required></textarea>
               </label>
               <button class="send-button" id="generate-image" type="submit">Generate image</button>
-              <p class="note"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a Gemini API key</a>. Google may charge for API usage according to your account plan.</p>
+              <p class="note" id="image-setup-note">Image creation is unavailable until S.A.G.E. AI is configured.</p>
               <p id="image-status" role="status" aria-live="polite"></p>
             </form>
             <div id="image-result" hidden>
@@ -244,16 +282,60 @@
               <a id="download-image" download="sage-generated-image.png">Download image</a>
             </div>
           </section>
-          </section>
+        </section>
+        <section id="notebook-workspace" class="notebook-workspace" hidden aria-labelledby="notebook-heading">
+          <h2 id="notebook-heading">S.A.G.E. Notebook</h2>
+          <p class="note" id="notebook-storage-note">Notebooks stay in this browser until you sign in. When you ask a question, selected notes are sent to the AI provider you choose.</p>
+          <div class="notebook-toolbar">
+            <label class="notebook-field" for="notebook-picker">My notebooks
+              <select id="notebook-picker"></select>
+            </label>
+            <button class="quick-action" id="new-notebook" type="button">New</button>
+            <button class="quick-action" id="delete-notebook" type="button">Delete</button>
+          </div>
+          <label class="notebook-field" for="notebook-title">Notebook title
+            <input id="notebook-title" type="text" maxlength="80" placeholder="My research notebook">
+          </label>
+          <label class="notebook-field" for="notebook-notes">Notes
+            <textarea id="notebook-notes" maxlength="20000" placeholder="Write or paste your notes here..."></textarea>
+          </label>
+          <label class="notebook-field" for="notebook-files">Add PDF, TXT, Markdown, or CSV files
+            <input id="notebook-files" type="file" multiple accept=".pdf,.txt,.md,.csv,application/pdf,text/plain,text/markdown">
+          </label>
+          <ul class="notebook-document-list" id="notebook-documents"></ul>
+          <button class="quick-action" id="save-notebook" type="button">Save notebook</button>
+          <div class="notebook-question">
+            <label class="notebook-field" for="notebook-question">Ask about this notebook
+              <textarea id="notebook-question" maxlength="2000" placeholder="Summarize the key points and cite the source files..."></textarea>
+            </label>
+            <div class="notebook-ai-row">
+              <label class="provider-select" for="notebook-provider">AI provider
+                <select id="notebook-provider"><option value="">Loading providers...</option></select>
+              </label>
+              <button class="send-button" id="ask-notebook" type="button">Ask S.A.G.E.</button>
+            </div>
+          </div>
+          <p class="note" id="notebook-privacy">PDFs are sent to S.A.G.E. temporarily for text extraction. Signed-in notebooks are saved to your S.A.G.E. account.</p>
+          <p id="notebook-status" role="status" aria-live="polite"></p>
+          <div class="message" id="notebook-answer" hidden></div>
+          <div id="notebook-answer-sources"></div>
         </section>
         <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions" hidden></div>
         <form class="composer" id="chat-form" hidden>
           <div class="input-wrap">
-            <input id="prompt" name="prompt" type="text" autocomplete="off" aria-label="Message S.A.G.E." placeholder="Type your message here..." required>
+            <input id="prompt" name="prompt" type="text" autocomplete="off" aria-label="Message S.A.G.E. AI" placeholder="Ask S.A.G.E. AI anything..." required>
             <button class="icon-button" id="mic-button" type="button" aria-label="Start voice input" title="Start voice input">🎙</button>
             <button class="send-button" type="submit">Send</button>
           </div>
-          <div class="composer-hint"><span>Press Enter to send</span><span id="mic-hint">Voice input availability depends on your browser</span></div>
+          <div class="composer-hint">
+            <label class="provider-select" for="chat-provider">AI provider
+              <select id="chat-provider"><option value="">Loading providers...</option></select>
+            </label>
+            <label><input id="research-toggle" type="checkbox"> Create a source-backed news report</label>
+            <span>Press Enter to send</span>
+            <span id="mic-hint">Voice input availability depends on your browser</span>
+          </div>
+          <p class="note" id="chat-provider-status">Checking available AI providers...</p>
         </form>
       </section>
       <aside class="side-panel">
@@ -267,71 +349,20 @@
           <button class="quick-action" data-prompt="Open Task Manager">▥ &nbsp; Open Task Manager</button>
           <a class="quick-action quick-action-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram's official website to sign in">Instagram · official sign in</a>
         </div>
-        <section class="google-panel" aria-labelledby="google-apps-title">
-          <h2 id="google-apps-title">Google services &amp; features</h2>
-          <p class="note">Explore popular Google products and their main features. Select a service to use it on Google's website. S.A.G.E. is Shahadh's independent project, not a Google product.</p>
-          <div class="quick-actions">
-            <a class="quick-action quick-action-link" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Search · web answers, news, and knowledge</a>
-            <a class="quick-action quick-action-link" href="https://images.google.com/" target="_blank" rel="noopener noreferrer">Images · discover pictures across the web</a>
-            <a class="quick-action quick-action-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Maps · places, directions, and traffic</a>
-            <a class="quick-action quick-action-link" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail · email, labels, and inbox organization</a>
-            <a class="quick-action quick-action-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Drive · cloud file storage and sharing</a>
-            <a class="quick-action quick-action-link" href="https://docs.google.com/document/" target="_blank" rel="noopener noreferrer">Docs · create and collaborate on documents</a>
-            <a class="quick-action quick-action-link" href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Sheets · spreadsheets, formulas, and charts</a>
-            <a class="quick-action quick-action-link" href="https://slides.google.com/" target="_blank" rel="noopener noreferrer">Slides · create and present slide decks</a>
-            <a class="quick-action quick-action-link" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Calendar · events, schedules, and reminders</a>
-            <a class="quick-action quick-action-link" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">Meet · video meetings and calls</a>
-            <a class="quick-action quick-action-link" href="https://chat.google.com/" target="_blank" rel="noopener noreferrer">Chat · direct and group messaging</a>
-            <a class="quick-action quick-action-link" href="https://contacts.google.com/" target="_blank" rel="noopener noreferrer">Contacts · manage people and contact details</a>
-            <a class="quick-action quick-action-link" href="https://photos.google.com/" target="_blank" rel="noopener noreferrer">Photos · store, organize, and find photos</a>
-            <a class="quick-action quick-action-link" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Translate · translate text and web pages</a>
-            <a class="quick-action quick-action-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube · watch, create, and share videos</a>
-            <a class="quick-action quick-action-link" href="https://news.google.com/" target="_blank" rel="noopener noreferrer">News · follow news from different sources</a>
-            <a class="quick-action quick-action-link" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">Google Play · discover apps, games, and media</a>
-            <a class="quick-action quick-action-link" href="https://keep.google.com/" target="_blank" rel="noopener noreferrer">Keep · notes, lists, and reminders</a>
-            <a class="quick-action quick-action-link" href="https://tasks.google.com/" target="_blank" rel="noopener noreferrer">Tasks · organize to-do lists</a>
-            <a class="quick-action quick-action-link" href="https://forms.google.com/" target="_blank" rel="noopener noreferrer">Forms · create surveys and collect responses</a>
-            <a class="quick-action quick-action-link" href="https://sites.google.com/" target="_blank" rel="noopener noreferrer">Sites · build simple websites</a>
-            <a class="quick-action quick-action-link" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer">Earth · explore maps and satellite imagery</a>
-            <a class="quick-action quick-action-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini · Google's AI assistant</a>
-          </div>
-        </section>
-        <section class="google-panel" aria-labelledby="google-panel-title">
-          <h2 id="google-panel-title">Connect your Google account</h2>
-          <p class="note" id="google-setup-note">S.A.G.E. uses Google's official sign-in. Your password and access tokens are not saved here.</p>
-          <a class="note" id="google-setup-link" href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer" hidden>Set up Google OAuth in Google Cloud</a>
-          <div class="google-connect-row">
-            <button class="quick-action" id="google-connect" type="button" disabled>Connect Google</button>
-            <button class="quick-action" id="google-disconnect" type="button" hidden>Disconnect</button>
-          </div>
-          <p id="google-status" role="status" aria-live="polite">Checking Google connection setup...</p>
-          <div class="quick-actions" id="google-services" hidden>
-            <label class="note" for="google-query">Optional search for Gmail, Drive, and Calendar
-              <input id="google-query" type="search" autocomplete="off" placeholder="Search your Google data">
-            </label>
-            <button class="quick-action" type="button" data-google-service="gmail">Read recent Gmail</button>
-            <button class="quick-action" type="button" data-google-service="drive">View recent Drive files</button>
-            <button class="quick-action" type="button" data-google-service="calendar">View upcoming Calendar events</button>
-            <button class="quick-action" type="button" data-google-service="photos">Choose Google Photos</button>
-          </div>
-          <div id="google-results" aria-live="polite"></div>
-          <p class="note">Permissions are requested only when needed: Gmail is read-only, Drive shows file metadata, Calendar shows events, and Photos shows only what you select. Google may require OAuth verification before public use.</p>
-        </section>
         <hr class="divider">
-        <h2 class="side-title" id="brain-heading">Meta Llama brain</h2>
-        <div class="brain-status"><span class="brain-dot" id="brain-dot" aria-hidden="true"></span><span id="brain-status">Checking local Llama connection...</span></div>
-        <p class="note" id="brain-note">For open-ended Meta Llama chat, install Ollama and run <code>ollama run llama3.2</code>. S.A.G.E. will connect to the model on your PC automatically.</p>
+        <h2 class="side-title" id="brain-heading">S.A.G.E. AI</h2>
+        <div class="brain-status"><span class="brain-dot" id="brain-dot" aria-hidden="true"></span><span id="brain-status">Checking AI connection...</span></div>
+        <p class="note" id="brain-note">Ask S.A.G.E. AI questions or request a research report with sources.</p>
         <hr class="divider">
         <div class="voice-row">
           <label class="voice-toggle" for="voice-toggle"><input id="voice-toggle" type="checkbox" checked> Speak replies</label>
           <button class="quick-action" id="stop-voice" type="button">Stop voice</button>
         </div>
-        <p class="note" id="runtime-note">Launch apps by their Start-menu names. S.A.G.E. also searches the web, opens common sites and speaks replies. For local Meta Llama chat, install Ollama and run <code>ollama run llama3.2</code>. Voice uses your browser's built-in speech features.</p>
+        <p class="note" id="runtime-note">Search the web, explore photos, create images, and chat with S.A.G.E. AI. Voice uses your browser's built-in speech features.</p>
       </aside>
     </main>
-    <footer><span>S.A.G.E. PERSONAL ASSISTANT · CREATED SOLELY BY SHAHADH</span><span>WEB SEARCH · PHOTO SEARCH · AI IMAGE CREATION</span><span>Independently created; not affiliated with Google.</span></footer>
+    <footer><span>S.A.G.E. · CREATED SOLELY BY SHAHADH</span><span>WEB SEARCH · PHOTO SEARCH · S.A.G.E. AI</span></footer>
   </div>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
     (() => {
       const promptInput = document.getElementById("prompt");
@@ -345,19 +376,35 @@
       const imageSearchForm = document.getElementById("image-search-form");
       const imageSearchInput = document.getElementById("image-search-query");
       const imagePrompt = document.getElementById("image-prompt");
-      const geminiKeyInput = document.getElementById("gemini-key");
+      const researchToggle = document.getElementById("research-toggle");
       const imageStatus = document.getElementById("image-status");
       const generateImageButton = document.getElementById("generate-image");
-      const googleConnectButton = document.getElementById("google-connect");
-      const googleDisconnectButton = document.getElementById("google-disconnect");
-      const googleStatus = document.getElementById("google-status");
-      const googleResults = document.getElementById("google-results");
-      const googleQuery = document.getElementById("google-query");
+      const chatProviderSelect = document.getElementById("chat-provider");
+      const notebookProviderSelect = document.getElementById("notebook-provider");
+      const notebookPicker = document.getElementById("notebook-picker");
+      const notebookTitle = document.getElementById("notebook-title");
+      const notebookNotes = document.getElementById("notebook-notes");
+      const notebookFiles = document.getElementById("notebook-files");
+      const notebookQuestion = document.getElementById("notebook-question");
+      const notebookStatus = document.getElementById("notebook-status");
+      const notebookAnswer = document.getElementById("notebook-answer");
+      const notebookSources = document.getElementById("notebook-answer-sources");
+      const accountMenu = document.getElementById("account-menu");
+      const accountSummary = document.getElementById("account-summary");
+      const accountForm = document.getElementById("account-form");
+      const accountEmail = document.getElementById("account-email");
+      const accountPassword = document.getElementById("account-password");
+      const accountMessage = document.getElementById("account-message");
+      const signOutButton = document.getElementById("sign-out");
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const controlBase = window.location.protocol === "file:"
         ? "http://127.0.0.1:8765"
         : window.location.origin;
       const nameStorageKey = "jarvis-user-name";
+      const providerStorageKey = "sage-ai-provider";
+      const notebookStorageKey = "sage-notebooks-v1";
+      const maxNotebookChars = 30000;
+      const maxNotebookCount = 5;
       let recognition = null;
       let hostedMode = false;
       let desktopReady = false;
@@ -366,11 +413,13 @@
       let installedApps = [];
       let activeSearches = 0;
       let currentMode = "search";
-      let googleClientId = "";
-      let googleAccessToken = "";
-      let googleTokenExpiresAt = 0;
-      let googleGrantedScopes = new Set();
-      let googleLibraryReady = Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
+      let providers = [];
+      let notebooks = [];
+      let activeNotebookId = "";
+      let pdfExtractionReady = false;
+      let signedInEmail = "";
+      let guestNotebooks = null;
+      let cloudSyncTimer = 0;
 
       try {
         const savedName = localStorage.getItem(nameStorageKey);
@@ -380,18 +429,358 @@
       }
       const welcomeMessage = conversation.querySelector(".message");
       if (welcomeMessage) {
-        welcomeMessage.textContent = "Welcome back, " + userName + ". I'm online. Type or speak naturally to search the live web, chat with a local Meta Llama model, open apps, or ask for a calculation.";
+        welcomeMessage.textContent = "Welcome back, " + userName + ". I'm S.A.G.E. AI. Search the web, ask questions, request source-backed reports, find photos, or create images.";
         const label = document.createElement("span");
         label.className = "message-label";
         label.textContent = "S.A.G.E.";
         welcomeMessage.prepend(label);
       }
 
+      function readNotebookStorage() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(notebookStorageKey) || "[]");
+          return Array.isArray(saved)
+            ? saved.filter(item => item && typeof item.id === "string" && Array.isArray(item.documents))
+            : [];
+        } catch {
+          notebookStatus.textContent = "Saved notebooks could not be read from this browser.";
+          return [];
+        }
+      }
+
+      function storeNotebookStorage() {
+        try {
+          localStorage.setItem(notebookStorageKey, JSON.stringify(notebooks));
+          if (signedInEmail) scheduleCloudSync();
+          return true;
+        } catch {
+          notebookStatus.textContent = "This browser ran out of storage. Remove a document or notebook and try again.";
+          return false;
+        }
+      }
+
+      function scheduleCloudSync() {
+        window.clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = window.setTimeout(async () => {
+          try {
+            const response = await fetch(controlBase + "/api/notebooks", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ notebooks })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Workspace sync failed.");
+            notebookStatus.textContent = "Saved to your S.A.G.E. account.";
+          } catch (error) {
+            notebookStatus.textContent = "Could not sync your account workspace: " + error.message;
+          }
+        }, 400);
+      }
+
+      async function activateAccount(email) {
+        guestNotebooks = JSON.parse(JSON.stringify(notebooks));
+        signedInEmail = email;
+        accountSummary.textContent = email;
+        accountForm.hidden = true;
+        signOutButton.hidden = false;
+        accountPassword.value = "";
+        document.getElementById("notebook-storage-note").textContent =
+          "Your notebooks sync to your S.A.G.E. account. Ask an AI provider only when you choose to send notebook content.";
+        try {
+          const response = await fetch(controlBase + "/api/notebooks", { cache: "no-store" });
+          const data = await response.json();
+          if (!response.ok || !Array.isArray(data.notebooks)) {
+            throw new Error(data.error || "Could not load your account workspace.");
+          }
+          if (data.notebooks.length) {
+            notebooks = data.notebooks;
+            activeNotebookId = notebooks[0].id;
+            storeNotebookStorage();
+            renderNotebookPicker();
+            notebookStatus.textContent = "Your account workspace is ready.";
+          } else if (notebooks.length) {
+            scheduleCloudSync();
+            notebookStatus.textContent = "Your browser notebooks are syncing to your new account.";
+          } else {
+            createNotebook();
+          }
+          accountMessage.textContent = "Signed in. Your workspace is private to this account.";
+        } catch (error) {
+          signedInEmail = "";
+          accountForm.hidden = false;
+          signOutButton.hidden = true;
+          accountSummary.textContent = "Sign in";
+          accountMessage.textContent = "Account workspace could not be loaded: " + error.message;
+        }
+      }
+
+      async function submitAccount(action) {
+        accountMessage.textContent = action === "register" ? "Creating your account..." : "Signing in...";
+        try {
+          const response = await fetch(controlBase + "/api/auth/" + action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: accountEmail.value, password: accountPassword.value })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Account request failed.");
+          await activateAccount(data.user.email);
+        } catch (error) {
+          accountMessage.textContent = error.message;
+        }
+      }
+
+      async function loadAccount() {
+        try {
+          const response = await fetch(controlBase + "/api/auth/me", { cache: "no-store" });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Account status is unavailable.");
+          if (data.user) await activateAccount(data.user.email);
+        } catch (error) {
+          accountMessage.textContent = "Account service is unavailable: " + error.message;
+        }
+      }
+
+      function currentNotebook() {
+        return notebooks.find(notebook => notebook.id === activeNotebookId) || null;
+      }
+
+      function renderNotebookDocuments(notebook) {
+        const list = document.getElementById("notebook-documents");
+        list.replaceChildren();
+        notebook.documents.forEach((file, index) => {
+          const item = document.createElement("li");
+          item.append(document.createTextNode(file.name + " (" + file.text.length.toLocaleString() + " characters) "));
+          const remove = document.createElement("button");
+          remove.className = "quick-action";
+          remove.type = "button";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", () => {
+            notebook.documents.splice(index, 1);
+            saveCurrentNotebook();
+            renderNotebookDocuments(notebook);
+          });
+          item.append(remove);
+          list.append(item);
+        });
+      }
+
+      function renderNotebookPicker() {
+        notebookPicker.replaceChildren();
+        for (const notebook of notebooks) {
+          const option = document.createElement("option");
+          option.value = notebook.id;
+          option.textContent = notebook.title || "Untitled notebook";
+          notebookPicker.append(option);
+        }
+        notebookPicker.disabled = notebooks.length === 0;
+        notebookPicker.value = activeNotebookId;
+        const notebook = currentNotebook();
+        if (notebook) {
+          notebookTitle.value = notebook.title;
+          notebookNotes.value = notebook.notes;
+          renderNotebookDocuments(notebook);
+        }
+        document.getElementById("delete-notebook").disabled = notebooks.length <= 1;
+      }
+
+      function saveCurrentNotebook() {
+        const notebook = currentNotebook();
+        if (!notebook) return false;
+        const notes = notebookNotes.value;
+        const documentChars = notebook.documents.reduce((total, file) => total + file.text.length, 0);
+        if (notes.length + documentChars > maxNotebookChars) {
+          notebookStatus.textContent = "A notebook can store up to 30,000 characters across its notes and files.";
+          return false;
+        }
+        notebook.title = notebookTitle.value.trim() || "Untitled notebook";
+        notebook.notes = notes;
+        notebook.updatedAt = new Date().toISOString();
+        const saved = storeNotebookStorage();
+        if (saved) {
+          notebookStatus.textContent = "Saved in this browser.";
+          renderNotebookPicker();
+        }
+        return saved;
+      }
+
+      function selectNotebook(id) {
+        if (activeNotebookId && !saveCurrentNotebook()) return;
+        activeNotebookId = id;
+        renderNotebookPicker();
+        notebookStatus.textContent = "";
+      }
+
+      function createNotebook() {
+        if (notebooks.length >= maxNotebookCount) {
+          notebookStatus.textContent = "You can keep up to 5 notebooks in this browser.";
+          return;
+        }
+        const id = window.crypto && typeof window.crypto.randomUUID === "function"
+          ? window.crypto.randomUUID()
+          : Date.now().toString(36) + Math.random().toString(36).slice(2);
+        notebooks.push({
+          id,
+          title: "New notebook",
+          notes: "",
+          documents: [],
+          updatedAt: new Date().toISOString()
+        });
+        activeNotebookId = id;
+        if (storeNotebookStorage()) {
+          renderNotebookPicker();
+          notebookTitle.focus();
+          notebookStatus.textContent = "New notebook created.";
+        }
+      }
+
+      function initializeNotebooks() {
+        notebooks = readNotebookStorage().slice(0, maxNotebookCount);
+        activeNotebookId = notebooks.length ? notebooks[0].id : "";
+        if (!notebooks.length) {
+          createNotebook();
+          return;
+        }
+        renderNotebookPicker();
+      }
+
+      function notebookSources() {
+        const notebook = currentNotebook();
+        if (!notebook) return [];
+        const sources = [];
+        if (notebook.notes.trim()) {
+          sources.push({
+            title: notebook.title + " notes",
+            source: "Notebook",
+            text: notebook.notes.trim()
+          });
+        }
+        for (const file of notebook.documents) {
+          if (sources.length >= 8) break;
+          sources.push({ title: file.name, source: "Notebook", text: file.text });
+        }
+        return sources;
+      }
+
+      function populateProviderSelect(select, preferredId) {
+        select.replaceChildren();
+        for (const provider of providers) {
+          const option = document.createElement("option");
+          option.value = provider.id;
+          option.textContent = provider.configured
+            ? provider.name + " · " + provider.model
+            : provider.name + " · not configured";
+          option.disabled = provider.configured !== true;
+          select.append(option);
+        }
+        const configured = providers.filter(provider => provider.configured === true);
+        select.disabled = configured.length === 0;
+        const saved = preferredId || "";
+        select.value = configured.some(provider => provider.id === saved)
+          ? saved
+          : configured.length ? configured[0].id : "";
+      }
+
+      async function loadProviders() {
+        const statusNote = document.getElementById("chat-provider-status");
+        try {
+          const response = await fetch(controlBase + "/api/providers", { cache: "no-store" });
+          const data = await response.json();
+          if (!response.ok || !Array.isArray(data.providers)) {
+            throw new Error(data.error || "Provider setup could not be loaded.");
+          }
+          providers = data.providers;
+          let preferredId = "";
+          try {
+            preferredId = localStorage.getItem(providerStorageKey) || "";
+          } catch {
+            preferredId = "";
+          }
+          populateProviderSelect(chatProviderSelect, preferredId);
+          populateProviderSelect(notebookProviderSelect, preferredId);
+          if (providers.some(provider => provider.configured === true)) {
+            statusNote.textContent = "Provider keys stay on the server. Usage may incur charges from the selected provider.";
+          } else {
+            statusNote.textContent = "No AI provider is configured. Add provider API keys in the server's environment settings.";
+          }
+        } catch (error) {
+          statusNote.textContent = "AI provider setup is unavailable: " + error.message;
+          chatProviderSelect.disabled = true;
+          notebookProviderSelect.disabled = true;
+        }
+      }
+
+      function rememberProvider(event) {
+        const selected = event.currentTarget.value;
+        for (const select of [chatProviderSelect, notebookProviderSelect]) {
+          if (select.value !== selected) select.value = selected;
+        }
+        try {
+          localStorage.setItem(providerStorageKey, selected);
+        } catch {
+          document.getElementById("chat-provider-status").textContent =
+            "Provider preference could not be saved, but this selection will still work for this session.";
+        }
+      }
+
+      function selectedProvider(select) {
+        const provider = providers.find(item => item.id === select.value && item.configured === true);
+        return provider ? provider.id : "";
+      }
+
+      async function loadNotebookFile(file) {
+        const extension = file.name.split(".").pop().toLowerCase();
+        if (extension === "pdf") {
+          if (!pdfExtractionReady) throw new Error("PDF text extraction is unavailable here. Add a TXT or Markdown file instead.");
+          if (file.size > 10 * 1024 * 1024) throw new Error("PDF files must be 10 MB or smaller.");
+          const response = await fetch(controlBase + "/api/documents/extract", {
+            method: "POST",
+            headers: { "Content-Type": "application/pdf" },
+            body: file
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Could not read the PDF.");
+          if (data.truncated) notebookStatus.textContent = "PDF text was shortened to fit the notebook limit.";
+          return data.text;
+        }
+        if (!["txt", "md", "csv"].includes(extension)) {
+          throw new Error("Supported file types are PDF, TXT, Markdown, and CSV.");
+        }
+        if (file.size > 100 * 1024) throw new Error("Text files must be 100 KB or smaller.");
+        return file.text();
+      }
+
+      async function addNotebookFiles(files) {
+        const notebook = currentNotebook();
+        if (!notebook) return;
+        for (const file of files) {
+          try {
+            const text = await loadNotebookFile(file);
+            const currentChars = notebook.notes.length
+              + notebook.documents.reduce((total, item) => total + item.text.length, 0);
+            if (currentChars + text.length > maxNotebookChars) {
+              throw new Error("This file exceeds the notebook's remaining 30,000-character storage limit.");
+            }
+            notebook.documents.push({ name: file.name.slice(0, 160), text });
+            saveCurrentNotebook();
+            renderNotebookDocuments(notebook);
+          } catch (error) {
+            notebookStatus.textContent = file.name + ": " + error.message;
+            break;
+          }
+        }
+        notebookFiles.value = "";
+      }
+
+      initializeNotebooks();
+      loadAccount();
+      loadProviders();
+
       function getBrainStatus() {
         if (hostedMode) return;
         fetch(controlBase + "/api/brain/status", { cache: "no-store" })
           .then(async response => {
-            if (!response.ok) throw new Error("Local Llama is unavailable.");
+            if (!response.ok) throw new Error("Local AI is unavailable.");
             return response.json();
           })
           .then(data => {
@@ -399,12 +788,12 @@
             document.getElementById("brain-dot").classList.toggle("ready", brainReady);
             document.getElementById("brain-status").textContent = brainReady
               ? "LOCAL " + data.model.toUpperCase() + " READY"
-              : "Llama not running · install Ollama to enable chat";
+              : "Local AI is not running";
           })
           .catch(() => {
             brainReady = false;
             document.getElementById("brain-dot").classList.remove("ready");
-            document.getElementById("brain-status").textContent = "Start S.A.G.E. locally to connect Meta Llama";
+            document.getElementById("brain-status").textContent = "Start the S.A.G.E. desktop app to connect local AI";
           });
       }
       getBrainStatus();
@@ -418,15 +807,33 @@
           hostedMode = data.hosted === true;
           desktopReady = data.ready === true;
           installedApps = Array.isArray(data.apps) ? data.apps : [];
+          const capabilities = data.capabilities || {};
+          brainReady = hostedMode ? capabilities.chat === true : brainReady;
+          pdfExtractionReady = capabilities.pdfExtraction === true;
+          document.getElementById("brain-dot").classList.toggle("ready", brainReady);
+          document.getElementById("brain-status").textContent = hostedMode
+            ? brainReady ? "S.A.G.E. AI READY" : "S.A.G.E. AI is not configured"
+            : document.getElementById("brain-status").textContent;
+          generateImageButton.disabled = capabilities.imageGeneration !== true;
+          document.getElementById("image-setup-note").textContent = capabilities.imageGeneration === true
+            ? "Image creation may use service credits. Your API key is kept on the server."
+            : "Image creation is unavailable until S.A.G.E. AI is configured by the site owner.";
+          document.getElementById("notebook-privacy").textContent = pdfExtractionReady
+            ? "PDFs are sent temporarily for text extraction. Notebook data stays in this browser; excerpts are sent to the selected AI provider only when you ask."
+            : "TXT, Markdown, and CSV files stay in this browser. PDF extraction is available in the hosted S.A.G.E. app.";
           document.querySelectorAll(".quick-action[data-prompt]").forEach(button => {
             button.hidden = hostedMode && /^Open\b/i.test(button.dataset.prompt || "");
           });
-          document.getElementById("brain-heading").hidden = hostedMode;
-          document.getElementById("brain-status").parentElement.hidden = hostedMode;
-          document.getElementById("brain-note").hidden = hostedMode;
           if (hostedMode) {
+            document.getElementById("brain-note").textContent = brainReady
+              ? "Ask questions or create a source-backed report. Reports use live search results and include citations."
+              : "The site owner must configure S.A.G.E. AI before chat or image creation is available.";
             document.getElementById("runtime-note").textContent =
-              "Public web mode: web search, photo search, and image generation are available. Instagram sign-in opens Instagram's official website. Desktop app launching and local Ollama chat work only in the local S.A.G.E. app.";
+              "Search the web, find photos, choose an AI provider, and organize research in your notebook. Desktop app launching is available only in the local S.A.G.E. app.";
+          } else {
+            document.getElementById("brain-heading").hidden = false;
+            document.getElementById("brain-status").parentElement.hidden = false;
+            document.getElementById("brain-note").hidden = false;
           }
         } catch {
           desktopReady = false;
@@ -495,7 +902,7 @@
         card.className = "results-card";
         const heading = document.createElement("div");
         heading.className = "results-heading";
-        heading.textContent = "Live web results · " + query;
+        heading.textContent = "Web results · " + query;
         card.append(heading);
 
         if (data.answer) {
@@ -543,13 +950,6 @@
           empty.textContent = "No results were found. Try a shorter or more specific query.";
           card.append(empty);
         }
-        const googleLink = document.createElement("a");
-        googleLink.className = "result-title";
-        googleLink.textContent = "Search on Google";
-        googleLink.href = "https://www.google.com/search?q=" + encodeURIComponent(query);
-        googleLink.target = "_blank";
-        googleLink.rel = "noopener noreferrer";
-        card.append(googleLink);
         conversation.append(card);
         conversation.scrollTop = conversation.scrollHeight;
       }
@@ -578,7 +978,7 @@
           speak(answer.length > 520 ? answer.slice(0, 517) + "..." : answer);
         } catch (error) {
           const message = error instanceof TypeError
-            ? userName + ", I couldn't reach live web search. Open the S.A.G.E. desktop shortcut and check your internet connection."
+            ? userName + ", I couldn't reach S.A.G.E.'s web search. Check your internet connection and try again."
             : userName + ", live search failed: " + error.message;
           addMessage(message, "S.A.G.E.");
           speak(message);
@@ -598,8 +998,6 @@
         }
         const resultsContainer = document.getElementById("image-search-results");
         const searchStatus = document.getElementById("image-search-status");
-        const googleLink = document.getElementById("google-images-link");
-        googleLink.href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(cleaned);
         resultsContainer.replaceChildren();
         searchStatus.textContent = "Searching photos...";
         try {
@@ -637,7 +1035,7 @@
           }
           searchStatus.textContent = resultsContainer.childElementCount
             ? "Photo results for: " + cleaned
-            : "No matching Commons photos found. Try another keyword or search Google Images.";
+            : "No matching photo results found. Try another keyword.";
         } catch (error) {
           searchStatus.textContent = "Image search failed: " + error.message;
         }
@@ -659,34 +1057,36 @@
         document.getElementById("search-home").hidden = mode !== "search";
         document.getElementById("image-workspace").hidden = mode !== "images";
         document.getElementById("chat-form").hidden = mode !== "chat";
-        conversation.hidden = mode === "images" || (mode === "search" && conversation.childElementCount === 0);
+        document.getElementById("notebook-workspace").hidden = mode !== "notebook";
+        conversation.hidden = mode === "images" || mode === "notebook"
+          || (mode === "search" && conversation.childElementCount === 0);
         document.querySelectorAll(".mode-button[data-mode]").forEach(button => {
           button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
         });
         if (mode === "images") imageSearchInput.focus();
         if (mode === "chat") promptInput.focus();
+        if (mode === "notebook") notebookTitle.focus();
         if (mode === "search") searchInput.focus();
       }
 
       async function generateImage(prompt) {
-        const apiKey = geminiKeyInput.value.trim();
         const cleaned = prompt.trim();
-        if (!apiKey || !cleaned) {
-          imageStatus.textContent = "Enter your Gemini API key and an image description.";
+        if (!cleaned) {
+          imageStatus.textContent = "Enter an image description.";
           return;
         }
         generateImageButton.disabled = true;
-        imageStatus.textContent = "Creating your image with Gemini. This can take a minute...";
+        imageStatus.textContent = "Creating your image. This can take a minute...";
         document.getElementById("image-result").hidden = true;
         try {
           const response = await fetch(controlBase + "/api/image", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ apiKey, prompt: cleaned })
+            body: JSON.stringify({ prompt: cleaned })
           });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "Image generation failed.");
-          if (typeof data.image !== "string" || !data.image) throw new Error("Gemini did not return an image.");
+          if (typeof data.image !== "string" || !data.image) throw new Error("S.A.G.E. AI did not return an image.");
           const mimeType = ["image/png", "image/jpeg", "image/webp"].includes(data.mimeType)
             ? data.mimeType
             : "image/png";
@@ -697,396 +1097,11 @@
           downloadLink.href = imageUrl;
           downloadLink.download = "sage-generated-image." + (mimeType === "image/jpeg" ? "jpg" : mimeType.slice(6));
           document.getElementById("image-result").hidden = false;
-          imageStatus.textContent = "Image ready. Your API key was not saved.";
+          imageStatus.textContent = "Your image is ready.";
         } catch (error) {
           imageStatus.textContent = "Image generation failed: " + error.message;
         } finally {
           generateImageButton.disabled = false;
-        }
-      }
-
-      const googleScopes = {
-        identity: "openid email profile",
-        gmail: "https://www.googleapis.com/auth/gmail.readonly",
-        drive: "https://www.googleapis.com/auth/drive.metadata.readonly",
-        calendar: "https://www.googleapis.com/auth/calendar.events.readonly",
-        photos: "https://www.googleapis.com/auth/photospicker.mediaitems.readonly"
-      };
-
-      function updateGoogleConnectButton() {
-        googleConnectButton.disabled = !googleClientId || !googleLibraryReady || window.location.protocol === "file:";
-      }
-
-      const googleLibraryScript = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
-      if (googleLibraryScript) {
-        googleLibraryScript.addEventListener("load", () => {
-          googleLibraryReady = true;
-          updateGoogleConnectButton();
-        });
-        googleLibraryScript.addEventListener("error", () => {
-          googleLibraryReady = false;
-          googleStatus.textContent = "Google sign-in could not load. Check your internet connection.";
-          updateGoogleConnectButton();
-        });
-      }
-
-      async function loadGoogleConfig() {
-        try {
-          const response = await fetch(controlBase + "/api/google-config", { cache: "no-store" });
-          if (!response.ok) throw new Error("Could not load Google OAuth configuration.");
-          const config = await response.json();
-          googleClientId = typeof config.clientId === "string" ? config.clientId.trim() : "";
-          const setupLink = document.getElementById("google-setup-link");
-          if (!googleClientId) {
-            googleStatus.textContent = "Google connection is not configured yet.";
-            document.getElementById("google-setup-note").textContent = window.location.protocol === "file:"
-              ? "Create a Google OAuth Web client, launch S.A.G.E. from its local web address, add that address as an authorized JavaScript origin, enable Gmail, Drive, Calendar and Photos Picker APIs, then set GOOGLE_CLIENT_ID and restart S.A.G.E."
-              : "Create a Google OAuth Web client, add this site's origin (" + window.location.origin +
-                ") as an authorized JavaScript origin, enable Gmail, Drive, Calendar and Photos Picker APIs, then set GOOGLE_CLIENT_ID and restart S.A.G.E.";
-            setupLink.hidden = false;
-          } else if (window.location.protocol === "file:") {
-            googleStatus.textContent = "Open S.A.G.E. from its local web address to connect Google.";
-          } else {
-            googleStatus.textContent = "Google is ready to connect. Each service asks for permission only when you use it.";
-            document.getElementById("google-setup-note").textContent =
-              "Google's official sign-in handles your password. S.A.G.E. keeps access tokens in memory only and requests read-only access per service.";
-            setupLink.hidden = true;
-          }
-          updateGoogleConnectButton();
-        } catch (error) {
-          googleStatus.textContent = "Google setup check failed: " + error.message;
-        }
-      }
-
-      function requestGoogleToken(scope) {
-        if (!googleClientId) return Promise.reject(new Error("Set GOOGLE_CLIENT_ID before connecting Google."));
-        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-          return Promise.reject(new Error("Google sign-in did not load. Check your internet connection and try again."));
-        }
-        const aliases = {
-          email: "https://www.googleapis.com/auth/userinfo.email",
-          profile: "https://www.googleapis.com/auth/userinfo.profile"
-        };
-        const requestedScopes = scope.split(/\s+/).map(value => aliases[value] || value);
-        if (googleAccessToken && Date.now() < googleTokenExpiresAt - 60000
-          && requestedScopes.every(value => googleGrantedScopes.has(value))) {
-          return Promise.resolve(googleAccessToken);
-        }
-        return new Promise((resolve, reject) => {
-          const timeoutId = window.setTimeout(() => reject(new Error("Google sign-in timed out. Please try again.")), 120000);
-          try {
-            const tokenClient = window.google.accounts.oauth2.initTokenClient({
-              client_id: googleClientId,
-              scope,
-              include_granted_scopes: true,
-              callback: response => {
-                window.clearTimeout(timeoutId);
-                if (response.error || !response.access_token) {
-                  reject(new Error(response.error_description || response.error || "Google did not grant access."));
-                  return;
-                }
-                const grantedScopes = new Set((response.scope || scope).split(/\s+/).map(value => aliases[value] || value));
-                if (!requestedScopes.every(value => grantedScopes.has(value))) {
-                  reject(new Error("Google did not grant every permission requested for this service."));
-                  return;
-                }
-                googleAccessToken = response.access_token;
-                googleTokenExpiresAt = Date.now() + Number(response.expires_in || 3600) * 1000;
-                googleGrantedScopes = new Set([...googleGrantedScopes, ...grantedScopes]);
-                resolve(googleAccessToken);
-              },
-              error_callback: error => {
-                window.clearTimeout(timeoutId);
-                reject(new Error(error.message || "Google sign-in was closed or blocked."));
-              }
-            });
-            tokenClient.requestAccessToken();
-          } catch (error) {
-            window.clearTimeout(timeoutId);
-            reject(error);
-          }
-        });
-      }
-
-      async function googleApi(url, scope, options) {
-        const token = await requestGoogleToken(scope);
-        const response = await fetch(url, {
-          ...(options || {}),
-          headers: {
-            ...((options && options.headers) || {}),
-            Authorization: "Bearer " + token
-          }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          if (response.status === 401) {
-            googleAccessToken = "";
-            googleTokenExpiresAt = 0;
-            googleGrantedScopes.clear();
-          }
-          throw new Error(data.error && data.error.message ? data.error.message : "Google API request failed (" + response.status + ").");
-        }
-        return data;
-      }
-
-      async function connectGoogle() {
-        googleConnectButton.disabled = true;
-        googleStatus.textContent = "Opening Google's official sign-in...";
-        try {
-          await requestGoogleToken(googleScopes.identity);
-          const profile = await googleApi("https://www.googleapis.com/oauth2/v3/userinfo", googleScopes.identity);
-          const accountLabel = profile.email || profile.name || "Google account";
-          googleStatus.textContent = "Connected as " + accountLabel + ". Choose a service to continue.";
-          document.getElementById("google-services").hidden = false;
-          googleDisconnectButton.hidden = false;
-          googleConnectButton.textContent = "Reconnect Google";
-        } catch (error) {
-          googleStatus.textContent = "Google sign-in failed: " + error.message;
-        } finally {
-          updateGoogleConnectButton();
-        }
-      }
-
-      function addGoogleResult(title, details, href) {
-        const item = document.createElement("article");
-        item.className = "google-result";
-        const heading = document.createElement("strong");
-        heading.textContent = title || "Google result";
-        item.append(heading);
-        if (details) {
-          const description = document.createElement("div");
-          description.textContent = details;
-          item.append(description);
-        }
-        if (href) {
-          try {
-            const target = new URL(href);
-            const googleHosts = ["mail.google.com", "drive.google.com", "docs.google.com", "sheets.google.com", "slides.google.com", "calendar.google.com"];
-            if (target.protocol === "https:" && googleHosts.includes(target.hostname)) {
-              const link = document.createElement("a");
-              link.href = target.href;
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.textContent = "Open in Google";
-              item.append(document.createElement("br"), link);
-            }
-          } catch {
-            return item;
-          }
-        }
-        googleResults.append(item);
-        return item;
-      }
-
-      function googleSearchText() {
-        return googleQuery.value.trim();
-      }
-
-      async function loadGmail() {
-        const query = googleSearchText();
-        const params = new URLSearchParams({ maxResults: "6" });
-        params.set("q", query ? "in:inbox " + query : "in:inbox");
-        const listing = await googleApi(
-          "https://gmail.googleapis.com/gmail/v1/users/me/messages?" + params.toString(),
-          googleScopes.gmail
-        );
-        const messages = (listing.messages || []).slice(0, 6);
-        if (messages.length === 0) {
-          googleStatus.textContent = "No matching recent Gmail messages.";
-          return;
-        }
-        const details = await Promise.all(messages.map(message => {
-          const fields = new URLSearchParams({ format: "metadata" });
-          fields.append("metadataHeaders", "Subject");
-          fields.append("metadataHeaders", "From");
-          fields.append("metadataHeaders", "Date");
-          return googleApi(
-            "https://gmail.googleapis.com/gmail/v1/users/me/messages/" + encodeURIComponent(message.id) + "?" + fields.toString(),
-            googleScopes.gmail
-          );
-        }));
-        for (const message of details) {
-          const headers = message.payload && message.payload.headers ? message.payload.headers : [];
-          const header = name => {
-            const match = headers.find(value => value.name && value.name.toLowerCase() === name.toLowerCase());
-            return match ? match.value : "";
-          };
-          addGoogleResult(
-            header("Subject") || "(No subject)",
-            [header("From"), header("Date"), message.snippet].filter(Boolean).join(" · "),
-            "https://mail.google.com/mail/u/0/#all/" + encodeURIComponent(message.id)
-          );
-        }
-        googleStatus.textContent = "Showing " + details.length + " recent Gmail messages.";
-      }
-
-      async function loadDrive() {
-        const query = googleSearchText();
-        const params = new URLSearchParams({
-          orderBy: "modifiedTime desc",
-          pageSize: "10",
-          fields: "files(id,name,mimeType,modifiedTime,webViewLink)",
-          q: "trashed = false"
-        });
-        if (query) {
-          const escaped = query.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-          params.set("q", "trashed = false and name contains '" + escaped + "'");
-        }
-        const data = await googleApi(
-          "https://www.googleapis.com/drive/v3/files?" + params.toString(),
-          googleScopes.drive
-        );
-        const files = data.files || [];
-        for (const file of files) {
-          const modified = file.modifiedTime ? new Date(file.modifiedTime).toLocaleString() : "";
-          addGoogleResult(file.name, [file.mimeType, modified].filter(Boolean).join(" · "), file.webViewLink);
-        }
-        googleStatus.textContent = files.length ? "Showing " + files.length + " Google Drive files." : "No matching Drive files found.";
-      }
-
-      async function loadCalendar() {
-        const params = new URLSearchParams({
-          maxResults: "10",
-          orderBy: "startTime",
-          singleEvents: "true",
-          timeMin: new Date().toISOString()
-        });
-        const query = googleSearchText();
-        if (query) params.set("q", query);
-        const data = await googleApi(
-          "https://www.googleapis.com/calendar/v3/calendars/primary/events?" + params.toString(),
-          googleScopes.calendar
-        );
-        const events = data.items || [];
-        for (const event of events) {
-          const start = event.start ? (event.start.dateTime || event.start.date || "") : "";
-          const date = start ? new Date(start).toLocaleString() : "";
-          addGoogleResult(event.summary || "(Untitled event)", [date, event.location].filter(Boolean).join(" · "), event.htmlLink);
-        }
-        googleStatus.textContent = events.length ? "Showing " + events.length + " upcoming Calendar events." : "No matching upcoming Calendar events.";
-      }
-
-      async function loadGooglePhotos() {
-        const pickerWindow = window.open("about:blank", "_blank");
-        if (!pickerWindow) throw new Error("Allow pop-ups for S.A.G.E. so Google Photos can open.");
-        pickerWindow.opener = null;
-        let session = null;
-        let token = "";
-        try {
-          token = await requestGoogleToken(googleScopes.photos);
-          const response = await fetch("https://photospicker.googleapis.com/v1/sessions", {
-            method: "POST",
-            headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-            body: JSON.stringify({ pickingConfig: { maxItemCount: "20" } })
-          });
-          session = await response.json();
-          if (!response.ok) throw new Error(session.error && session.error.message ? session.error.message : "Google Photos could not start a picker session.");
-          if (typeof session.id !== "string" || typeof session.pickerUri !== "string") {
-            throw new Error("Google Photos returned an invalid picker session.");
-          }
-          const pickerUrl = new URL(session.pickerUri);
-          if (pickerUrl.protocol !== "https:" || pickerUrl.hostname !== "photos.google.com") {
-            throw new Error("Google returned an unexpected Photos picker address.");
-          }
-          pickerUrl.pathname = pickerUrl.pathname.replace(/\/?$/, "/autoclose");
-          pickerWindow.location.href = pickerUrl.href;
-          googleStatus.textContent = "Choose photos in the Google Photos tab. S.A.G.E. will show the photos you select.";
-          const configuredPollInterval = session.pollingConfig && session.pollingConfig.pollInterval
-            ? parseFloat(session.pollingConfig.pollInterval) * 1000
-            : 3000;
-          const pollInterval = Number.isFinite(configuredPollInterval) ? Math.max(1000, configuredPollInterval) : 3000;
-          const deadline = Date.now() + 180000;
-          while (!session.mediaItemsSet && Date.now() < deadline) {
-            await new Promise(resolve => window.setTimeout(resolve, pollInterval));
-            session = await googleApi(
-              "https://photospicker.googleapis.com/v1/sessions/" + encodeURIComponent(session.id),
-              googleScopes.photos
-            );
-          }
-          if (!session.mediaItemsSet) throw new Error("Photo selection timed out. Try opening the picker again.");
-          const params = new URLSearchParams({ sessionId: session.id, pageSize: "20" });
-          const data = await googleApi(
-            "https://photospicker.googleapis.com/v1/mediaItems?" + params.toString(),
-            googleScopes.photos
-          );
-          const items = data.mediaItems || [];
-          let shown = 0;
-          for (const item of items) {
-            const mediaFile = item.mediaFile || {};
-            if (!mediaFile.baseUrl || !String(mediaFile.mimeType || "").startsWith("image/")) continue;
-            let imageUrl;
-            try {
-              imageUrl = new URL(mediaFile.baseUrl);
-            } catch {
-              continue;
-            }
-            if (imageUrl.protocol !== "https:" || !imageUrl.hostname.endsWith(".googleusercontent.com")) continue;
-            const card = document.createElement("article");
-            card.className = "google-result";
-            const image = document.createElement("img");
-            image.src = imageUrl.href + "=w480-h320";
-            image.alt = mediaFile.filename || "Photo selected from Google Photos";
-            image.loading = "lazy";
-            image.style.maxWidth = "100%";
-            image.style.borderRadius = "8px";
-            const caption = document.createElement("div");
-            caption.textContent = mediaFile.filename || "Selected Google Photos image";
-            card.append(image, caption);
-            googleResults.append(card);
-            shown += 1;
-          }
-          googleStatus.textContent = shown ? "Showing " + shown + " photos you selected." : "No photos were selected.";
-        } catch (error) {
-          pickerWindow.close();
-          throw error;
-        } finally {
-          if (session && session.id && token) {
-            try {
-              const cleanupResponse = await fetch("https://photospicker.googleapis.com/v1/sessions/" + encodeURIComponent(session.id), {
-                method: "DELETE",
-                headers: { Authorization: "Bearer " + token }
-              });
-              if (!cleanupResponse.ok) {
-                console.warn("Google Photos picker cleanup failed with HTTP status:", cleanupResponse.status);
-              }
-            } catch (error) {
-              console.warn("Could not clean up the Google Photos picker session:", error.message);
-            }
-          }
-        }
-      }
-
-      async function runGoogleService(service, button) {
-        googleResults.replaceChildren();
-        button.disabled = true;
-        googleStatus.textContent = "Connecting to Google " + service + "...";
-        try {
-          if (service === "gmail") await loadGmail();
-          else if (service === "drive") await loadDrive();
-          else if (service === "calendar") await loadCalendar();
-          else if (service === "photos") await loadGooglePhotos();
-          else throw new Error("Unsupported Google service.");
-        } catch (error) {
-          googleStatus.textContent = "Google " + service + " request failed: " + error.message;
-        } finally {
-          button.disabled = false;
-        }
-      }
-
-      function disconnectGoogle() {
-        const token = googleAccessToken;
-        googleAccessToken = "";
-        googleTokenExpiresAt = 0;
-        googleGrantedScopes.clear();
-        googleResults.replaceChildren();
-        document.getElementById("google-services").hidden = true;
-        googleDisconnectButton.hidden = true;
-        googleConnectButton.textContent = "Connect Google";
-        googleStatus.textContent = "Disconnected. S.A.G.E. no longer has an in-memory Google access token.";
-        if (token && window.google && window.google.accounts && window.google.accounts.oauth2) {
-          window.google.accounts.oauth2.revoke(token, () => {
-            googleStatus.textContent = "Disconnected and Google access revoked.";
-          });
         }
       }
 
@@ -1109,9 +1124,7 @@
           }).format(new Date()) + ".";
         }
         if (/\bwhat can you do\b|\bhelp\b/.test(normalized)) {
-          return hostedMode
-            ? userName + ", I can search the live web, find photos, and create images with Gemini. I can open Google services and Instagram's official website. Desktop controls and local AI are available in the local S.A.G.E. app."
-            : userName + ", I can answer from a local Meta Llama model when one is connected, search the web and show sources in this chat, find photos, launch supported desktop apps, open websites, and handle everyday questions and calculations.";
+          return userName + ", I can chat, search the web, find photos, create images, and prepare research reports with links to sources. Desktop app launching is available in the local S.A.G.E. app.";
         }
         const appMatch = normalized.match(/^(?:please\s+)?(?:open|launch|start|run)\s+(?:the\s+)?(.+?)(?:\s+please)?$/);
         if (appMatch) {
@@ -1123,18 +1136,9 @@
             return { app };
           }
         }
-        const siteMatch = normalized.match(/^(?:please\s+)?(?:open|go to|visit)\s+(youtube|google|gmail|google maps|google drive|google docs|google calendar|google photos|wikipedia|github|linkedin|reddit|instagram|facebook|twitter|x|spotify|amazon)\s*$/);
+        const siteMatch = normalized.match(/^(?:please\s+)?(?:open|go to|visit)\s+(github|linkedin|reddit|instagram|facebook|twitter|x|spotify|amazon)\s*$/);
         if (siteMatch) {
           const sites = {
-            youtube: "https://www.youtube.com/",
-            google: "https://www.google.com/",
-            gmail: "https://mail.google.com/",
-            "google maps": "https://maps.google.com/",
-            "google drive": "https://drive.google.com/",
-            "google docs": "https://docs.google.com/",
-            "google calendar": "https://calendar.google.com/",
-            "google photos": "https://photos.google.com/",
-            wikipedia: "https://www.wikipedia.org/",
             github: "https://github.com/",
             linkedin: "https://www.linkedin.com/",
             reddit: "https://www.reddit.com/",
@@ -1159,7 +1163,7 @@
             return userName + ", I couldn't open that website. Please enter a valid HTTPS address.";
           }
         }
-        const searchMatch = text.trim().match(/^(?:please\s+)?(?:search(?:\s+the\s+web)?|google|look\s+up|find)\s+(?:for\s+)?(.+)$/i);
+        const searchMatch = text.trim().match(/^(?:please\s+)?(?:search(?:\s+the\s+web)?|look\s+up|find)\s+(?:for\s+)?(.+)$/i);
         if (searchMatch) {
           return { search: searchMatch[1].trim() };
         }
@@ -1195,34 +1199,118 @@
         return brainReady ? { brain: text.trim() } : { search: text.trim() };
       }
 
-      async function answerWithBrain(prompt) {
+      function addReportSources(sources, container) {
+        if (!Array.isArray(sources) || sources.length === 0) return;
+        const target = container || conversation;
+        const card = document.createElement("section");
+        card.className = "results-card";
+        const heading = document.createElement("div");
+        heading.className = "results-heading";
+        heading.textContent = "Sources used";
+        card.append(heading);
+        for (const [index, source] of sources.entries()) {
+          if (!source || typeof source.title !== "string") continue;
+          const item = document.createElement("div");
+          item.className = "result-item";
+          let sourceUrl = null;
+          if (typeof source.url === "string" && source.url) {
+            try {
+              const parsed = new URL(source.url);
+              if (parsed.protocol === "https:") sourceUrl = parsed;
+            } catch {
+              sourceUrl = null;
+            }
+          }
+          if (sourceUrl) {
+            const link = document.createElement("a");
+            link.className = "result-title";
+            link.href = sourceUrl.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "[" + (index + 1) + "] " + source.title;
+            item.append(link);
+          } else {
+            const label = document.createElement("span");
+            label.className = "result-title";
+            label.textContent = "[" + (index + 1) + "] " + source.title;
+            item.append(label);
+          }
+          const meta = document.createElement("div");
+          meta.className = "result-meta";
+          meta.textContent = [source.source, source.published].filter(Boolean).join(" · ");
+          if (meta.textContent) item.append(meta);
+          card.append(item);
+        }
+        target.append(card);
+        if (target === conversation) conversation.scrollTop = conversation.scrollHeight;
+      }
+
+      async function answerWithBrain(prompt, research, suppliedSources, providerId, notebookMode) {
         try {
-          const history = Array.from(conversation.querySelectorAll(".message"))
+          const history = notebookMode ? [] : Array.from(conversation.querySelectorAll(".message"))
             .slice(-10)
             .map(message => ({
               role: message.classList.contains("user") ? "user" : "assistant",
               content: message.innerText.replace(/^(You|S\.A\.G\.E\.)\s*/i, "").trim()
             }))
             .filter(message => message.content.length > 0);
+          const sources = Array.isArray(suppliedSources) ? [...suppliedSources] : [];
+          const provider = providerId
+            || selectedProvider(notebookMode ? notebookProviderSelect : chatProviderSelect);
+          if (!provider) throw new Error("Choose a configured AI provider. The site owner must set its API key first.");
+          let requestPrompt = prompt;
+          if (research && !hostedMode) {
+            const searchResponse = await fetch(controlBase + "/api/search", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ query: prompt })
+            });
+            const searchData = await searchResponse.json();
+            if (!searchResponse.ok) throw new Error(searchData.error || "Could not retrieve web sources.");
+            if (Array.isArray(searchData.results)) sources.push(...searchData.results);
+            if (sources.length === 0) throw new Error("No live news sources were found, so S.A.G.E. did not create an unsourced report.");
+          }
           const response = await fetch(controlBase + "/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt, history, userName })
+            body: JSON.stringify({
+              prompt: requestPrompt,
+              history,
+              userName,
+              provider,
+              research,
+              sources
+            })
           });
           const data = await response.json();
-          if (!response.ok) throw new Error(data.error || "Meta Llama is unavailable.");
+          if (!response.ok) throw new Error(data.error || "S.A.G.E. AI is unavailable.");
           const answer = data.reply;
-          if (typeof answer !== "string" || !answer.trim()) throw new Error("The local AI returned an empty answer.");
-          addMessage(answer, "S.A.G.E.");
+          if (typeof answer !== "string" || !answer.trim()) throw new Error("S.A.G.E. AI returned an empty answer.");
+          const answerSources = Array.isArray(data.sources) && data.sources.length
+            ? data.sources
+            : sources;
+          if (notebookMode) {
+            notebookAnswer.textContent = answer;
+            notebookAnswer.hidden = false;
+            notebookSources.replaceChildren();
+            addReportSources(answerSources, notebookSources);
+            notebookStatus.textContent = "Answered by " + (providers.find(item => item.id === provider)?.name || provider) + ".";
+          } else {
+            addMessage(answer, "S.A.G.E.");
+            addReportSources(answerSources);
+          }
           speak(answer);
         } catch (error) {
-          if (error instanceof TypeError || error.message.includes("Ollama") || error.message.includes("local AI")) {
-            searchWeb(prompt);
-            return;
+          if (notebookMode) {
+            notebookAnswer.textContent = "S.A.G.E. AI could not answer: " + error.message;
+            notebookAnswer.hidden = false;
+            notebookSources.replaceChildren();
+            notebookStatus.textContent = "Check your provider setup and try again.";
+          } else {
+            const message = userName + ", S.A.G.E. AI had a problem: " + error.message;
+            addMessage(message, "S.A.G.E.");
+            speak(message);
           }
-          const message = userName + ", the local Llama brain had a problem: " + error.message;
-          addMessage(message, "S.A.G.E.");
-          speak(message);
         }
       }
 
@@ -1231,6 +1319,12 @@
         if (!cleaned) return;
         addMessage(cleaned, "You");
         promptInput.value = "";
+        if (currentMode === "chat") {
+          const createReport = researchToggle.checked;
+          researchToggle.checked = false;
+          answerWithBrain(cleaned, createReport, [], selectedProvider(chatProviderSelect), false);
+          return;
+        }
         const reply = getReply(cleaned);
         if (typeof reply === "object" && reply.imageSearch) {
           setMode("images");
@@ -1244,7 +1338,7 @@
           return;
         }
         if (typeof reply === "object" && reply.brain) {
-          answerWithBrain(reply.brain);
+          answerWithBrain(reply.brain, false);
           return;
         }
         if (typeof reply === "object" && reply.nickname) {
@@ -1292,6 +1386,44 @@
         event.preventDefault();
         sendMessage(promptInput.value);
       });
+      accountForm.addEventListener("submit", event => {
+        event.preventDefault();
+        submitAccount("login");
+      });
+      document.getElementById("register-account").addEventListener("click", () => {
+        accountPassword.autocomplete = "new-password";
+        submitAccount("register");
+      });
+      accountPassword.addEventListener("focus", () => {
+        accountPassword.autocomplete = "current-password";
+      });
+      signOutButton.addEventListener("click", async () => {
+        signOutButton.disabled = true;
+        try {
+          const response = await fetch(controlBase + "/api/auth/logout", { method: "POST" });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Could not sign out.");
+          window.clearTimeout(cloudSyncTimer);
+          signedInEmail = "";
+          notebooks = guestNotebooks || [];
+          guestNotebooks = null;
+          activeNotebookId = notebooks.length ? notebooks[0].id : "";
+          localStorage.setItem(notebookStorageKey, JSON.stringify(notebooks));
+          renderNotebookPicker();
+          accountForm.hidden = false;
+          signOutButton.hidden = true;
+          accountSummary.textContent = "Sign in";
+          accountPassword.value = "";
+          accountPassword.autocomplete = "current-password";
+          accountMessage.textContent = "Signed out. Your account notebooks remain saved online.";
+          document.getElementById("notebook-storage-note").textContent =
+            "Notebooks stay in this browser until you sign in. When you ask a question, selected notes are sent to the AI provider you choose.";
+        } catch (error) {
+          accountMessage.textContent = "Could not sign out: " + error.message;
+        } finally {
+          signOutButton.disabled = false;
+        }
+      });
       document.getElementById("search-form").addEventListener("submit", event => {
         event.preventDefault();
         searchWeb(searchInput.value);
@@ -1313,12 +1445,6 @@
       document.querySelectorAll("[data-image-tool]").forEach(button => {
         button.addEventListener("click", () => setImageTool(button.dataset.imageTool));
       });
-      googleConnectButton.addEventListener("click", connectGoogle);
-      googleDisconnectButton.addEventListener("click", disconnectGoogle);
-      document.querySelectorAll("[data-google-service]").forEach(button => {
-        button.addEventListener("click", () => runGoogleService(button.dataset.googleService, button));
-      });
-      loadGoogleConfig();
       document.querySelectorAll(".quick-action[data-prompt]").forEach(button => {
         button.addEventListener("click", () => {
           promptInput.value = button.dataset.prompt;

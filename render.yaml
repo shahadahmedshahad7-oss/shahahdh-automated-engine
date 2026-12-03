@@ -6,3 +6,14 @@ services:
     buildCommand: python -m compileall -q app.py
     startCommand: python app.py
     healthCheckPath: /healthz
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: POLLINATIONS_API_KEY
+        sync: false
+      - key: SAGE_SITE_URL
+        value: https://sage-web.onrender.com
