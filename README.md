@@ -8,7 +8,7 @@ Web search retrieves general web pages (not only news) using Bing's RSS search r
 
 ## Search engine indexing
 
-Set `SAGE_SITE_URL` in the hosting service to the public HTTPS origin for this site, without a trailing slash (for example, `https://your-domain.example`). S.A.G.E. then publishes a canonical homepage URL, `/robots.txt`, and `/sitemap.xml`. The robots file permits public pages and excludes API routes from crawling. After deploying, open both indexing URLs to confirm they load, then submit `https://your-domain.example/sitemap.xml` in Google Search Console. Google decides whether and when to index the site; submitting it does not guarantee inclusion or ranking.
+Set `SAGE_SITE_URL` in the hosting service to the public HTTPS origin for this site, without a trailing slash (for example, `https://your-domain.example`). S.A.G.E. then publishes a canonical homepage URL, `/robots.txt`, and `/sitemap.xml`. The robots file permits public pages and excludes API routes from crawling. The homepage already includes the Google Search Console HTML-tag verification token; choose the **HTML tag** verification method after the site is deployed. The **Domain name provider** method instead requires a DNS TXT record and will not use the HTML token. After deployment, open both indexing URLs to confirm they load, then submit `https://your-domain.example/sitemap.xml` in Google Search Console. Google decides whether and when to index the site; submitting it does not guarantee inclusion or ranking.
 
 ## Configure AI providers
 
